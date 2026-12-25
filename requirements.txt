@@ -3,3 +3,5 @@ uvicorn
 sentence-transformers
 chromadb
 pydantic
+PyMuPDF
+python-multipart
