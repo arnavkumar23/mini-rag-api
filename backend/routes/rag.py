@@ -1,4 +1,5 @@
-from fastapi import APIRouter
+from fastapi import APIRouter, UploadFile, File
+import fitz
 from pydantic import BaseModel
 from backend.services.rag import ingest,ask
 router=APIRouter()
@@ -10,3 +11,9 @@ def ingest_doc(d:Doc): return {"chunks":ingest(d.text)}
 def ask_q(q:Q):
     ctx=ask(q.question,q.k)
     return {"question":q.question,"context":ctx,"answer":" ".join(ctx)[:500]}
+
+@router.post("/ingest-pdf")
+async def ingest_pdf(file: UploadFile = File(...)):
+    data=await file.read(); doc=fitz.open(stream=data,filetype="pdf")
+    text="\n".join(page.get_text() for page in doc)
+    return {"filename":file.filename,"chunks":ingest(text)}
