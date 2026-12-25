@@ -1,0 +1,7 @@
+<!doctype html><html><head><title>Mini RAG</title></head><body>
+<h1>Mini RAG</h1><textarea id="doc" placeholder="Paste document"></textarea><button onclick="ingest()">Ingest</button>
+<input id="q" placeholder="Ask question"><button onclick="ask()">Ask</button><pre id="out"></pre>
+<script>
+async function ingest(){let r=await fetch('/ingest',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:doc.value})});out.textContent=await r.text()}
+async function ask(){let r=await fetch('/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:q.value})});out.textContent=await r.text()}
+</script></body></html>
