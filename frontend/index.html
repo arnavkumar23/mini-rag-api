@@ -5,8 +5,9 @@ h1{font-size:44px;margin:0} p{color:#cbd5e1} textarea,input{width:100%;box-sizin
 button{background:#38bdf8;color:#082f49;border:0;padding:13px 20px;border-radius:999px;font-weight:700;cursor:pointer} pre{white-space:pre-wrap;background:rgba(0,0,0,.25);padding:16px;border-radius:14px;min-height:60px}
 </style></head><body><main class="card"><h1>Mini RAG ✨</h1><p>Ingest documents, ask questions, get grounded answers with ChromaDB + sentence-transformers.</p>
 <textarea id="doc" rows="5" placeholder="Paste your document here..."></textarea><button onclick="ingest()">Ingest document</button>
-<input id="q" placeholder="Ask a question..."><button onclick="ask()">Ask</button><pre id="out">Ready.</pre></main>
+<input type="file" id="pdf" accept=".pdf"><button onclick="uploadPdf()">Upload PDF</button><input id="q" placeholder="Ask a question..."><button onclick="ask()">Ask</button><pre id="out">Ready.</pre></main>
 <script>
 async function ingest(){out.textContent='Ingesting...';let r=await fetch('/ingest',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:doc.value})});out.textContent=await r.text()}
 async function ask(){out.textContent='Thinking...';let r=await fetch('/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:q.value})});out.textContent=await r.text()}
+async function uploadPdf(){let fd=new FormData();fd.append("file",pdf.files[0]);let r=await fetch("/ingest-pdf",{method:"POST",body:fd});out.textContent=await r.text()}
 </script></body></html>
