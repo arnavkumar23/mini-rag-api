@@ -1,4 +1,4 @@
-from fastapi import APIRouter, UploadFile, File
+from fastapi import APIRouter, UploadFile, File, HTTPException
 import fitz
 from pydantic import BaseModel
 from backend.services.rag import ingest,ask
@@ -6,7 +6,9 @@ router=APIRouter()
 class Doc(BaseModel): text:str
 class Q(BaseModel): question:str; k:int=3
 @router.post("/ingest")
-def ingest_doc(d:Doc): return {"chunks":ingest(d.text)}
+def ingest_doc(d:Doc):
+    if not d.text.strip(): raise HTTPException(400,"text is empty")
+    return {"chunks":ingest(d.text)}
 @router.post("/ask")
 def ask_q(q:Q):
     ctx=ask(q.question,q.k)
