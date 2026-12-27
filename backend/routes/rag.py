@@ -1,7 +1,7 @@
 from fastapi import APIRouter, UploadFile, File, HTTPException
 import fitz
 from pydantic import BaseModel
-from backend.services.rag import ingest,ask
+from backend.services.rag import ingest,ask,generate
 router=APIRouter()
 class Doc(BaseModel): text:str
 class Q(BaseModel): question:str; k:int=3
@@ -12,7 +12,7 @@ def ingest_doc(d:Doc):
 @router.post("/ask")
 def ask_q(q:Q):
     ctx=ask(q.question,q.k)
-    return {"question":q.question,"context":ctx,"answer":" ".join(ctx)[:500]}
+    return {"question":q.question,"context":ctx,"answer":generate(q.question,ctx)}
 
 @router.post("/ingest-pdf")
 async def ingest_pdf(file: UploadFile = File(...)):
