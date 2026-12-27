@@ -5,3 +5,4 @@ chromadb
 pydantic
 PyMuPDF
 python-multipart
+requests
