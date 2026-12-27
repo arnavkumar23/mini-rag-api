@@ -1,4 +1,7 @@
 # Mini RAG API
+
+![Mini RAG API](docs/screenshot.png)
+
 FastAPI + sentence-transformers + ChromaDB retrieval-augmented generation demo by Arnav Kumar.
 Ingest documents, chunk, embed, semantic search, grounded answer.
 Run: pip install -r requirements.txt && uvicorn backend.main:app --reload
